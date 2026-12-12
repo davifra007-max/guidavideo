@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodo Video AI in 7 Step — Crea Video Virali con l'AI</title>
+<meta name="description" content="Il workflow esatto in 7 slide, i tool che uso davvero e i prompt pronti da copiare per pubblicare su TikTok, Reels e Shorts senza mostrare la faccia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-2: #111118;
+    --card: #14141c;
+    --border: #23232f;
+    --text: #f2f2f5;
+    --muted: #9a9aab;
+    --accent: #8b5cf6;
+    --accent-2: #22d3ee;
+    --grad: linear-gradient(120deg, #8b5cf6 0%, #22d3ee 100%);
+    --radius: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 28px; border-radius: 12px;
+    font-weight: 600; font-size: 1rem;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--grad); color: #0a0a0f;
+    box-shadow: 0 10px 30px -10px rgba(139, 92, 246, .6);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(34, 211, 238, .55); }
+  .btn-ghost {
+    background: rgba(255,255,255,.03); color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(139,92,246,.08); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 120px 0 100px;
+    text-align: center;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 720px; z-index: -1;
+    background:
+      radial-gradient(600px 340px at 30% 30%, rgba(139,92,246,.28), transparent 70%),
+      radial-gradient(520px 300px at 72% 40%, rgba(34,211,238,.18), transparent 70%);
+    filter: blur(20px);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center top, #000 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center top, #000 20%, transparent 70%);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid rgba(139,92,246,.4);
+    background: rgba(139,92,246,.1);
+    font-size: .75rem; font-weight: 600; letter-spacing: .14em; color: #c4b5fd;
+    margin-bottom: 28px;
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4.2rem);
+    font-weight: 700;
+    max-width: 900px; margin: 0 auto 24px;
+  }
+  .hero h1 .grad {
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.sub {
+    font-size: clamp(1.05rem, 2vw, 1.22rem);
+    color: var(--muted);
+    max-width: 680px; margin: 0 auto 40px;
+  }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .platforms {
+    margin-top: 44px; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
+    color: var(--muted); font-size: .88rem;
+  }
+  .platforms span { display: inline-flex; align-items: center; gap: 8px; }
+  .platforms span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--grad); }
+
+  /* ---------- Section headings ---------- */
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+  .eyebrow { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 14px; }
+  .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 700; }
+  .section-head p { color: var(--muted); margin-top: 14px; }
+
+  /* ---------- Features ---------- */
+  .features { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .feature {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .feature:hover { transform: translateY(-4px); border-color: rgba(139,92,246,.5); }
+  .feature .icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: grid; place-items: center; margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(139,92,246,.2), rgba(34,211,238,.15));
+    border: 1px solid rgba(139,92,246,.3);
+  }
+  .feature .icon svg { width: 24px; height: 24px; stroke: #c4b5fd; }
+  .feature h3 { font-size: 1.12rem; margin-bottom: 10px; }
+  .feature p { color: var(--muted); font-size: .94rem; }
+
+  /* ---------- Pricing ---------- */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 920px; margin: 0 auto; align-items: stretch; }
+  .plan {
+    position: relative;
+    background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+    padding: 36px 32px; display: flex; flex-direction: column;
+  }
+  .plan.featured {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      var(--grad) border-box;
+    box-shadow: 0 30px 80px -30px rgba(139,92,246,.45);
+  }
+  .plan .tag {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--grad); color: #0a0a0f;
+    font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+  }
+  .plan .label { font-size: .82rem; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+  .plan h3 { font-size: 1.35rem; margin-bottom: 22px; min-height: 3.1em; }
+  .price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .price strong { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; }
+  .price .note {
+    font-size: .74rem; font-weight: 600; color: var(--accent-2);
+    padding: 4px 10px; border-radius: 999px; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.25);
+  }
+  .price-sub { color: var(--muted); font-size: .88rem; margin-bottom: 26px; }
+  .plan ul { list-style: none; display: grid; gap: 14px; margin-bottom: 32px; flex: 1; }
+  .plan li { display: flex; gap: 12px; align-items: flex-start; font-size: .96rem; }
+  .plan li svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; }
+  .plan .btn { width: 100%; }
+
+  .secure {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 32px; color: var(--muted); font-size: .86rem;
+  }
+  .secure svg { width: 16px; height: 16px; }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--bg-2); border-top: 1px solid var(--border); }
+  .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--card); overflow: hidden; transition: border-color .2s; }
+  .faq-item.open { border-color: rgba(139,92,246,.5); }
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 22px 24px; background: none; border: 0; color: var(--text);
+    font: 600 1.02rem 'Inter', sans-serif; text-align: left; cursor: pointer;
+  }
+  .faq-q .plus {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; border: 1px solid var(--border);
+    transition: transform .3s ease, background .3s;
+  }
+  .faq-q .plus svg { width: 14px; height: 14px; }
+  .faq-item.open .plus { transform: rotate(45deg); background: rgba(139,92,246,.15); border-color: rgba(139,92,246,.4); }
+  .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; }
+  .faq-a > div { overflow: hidden; }
+  .faq-a p { padding: 0 24px 22px; color: var(--muted); }
+
+  /* ---------- Final CTA ---------- */
+  .final { text-align: center; padding: 96px 0; }
+  .final h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
+  .final p { color: var(--muted); margin-bottom: 34px; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--border); padding: 36px 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: .86rem; }
+  .foot .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--text); }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) {
+    section { padding: 72px 0; }
+    .hero { padding: 88px 0 72px; }
+    .grid-2 { grid-template-columns: 1fr; gap: 32px; }
+    .plan h3 { min-height: 0; }
+    .cta-row .btn { width: 100%; }
+    .foot { justify-content: center; text-align: center; }
+  }
+  @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <div class="badge"><span class="dot"></span>METODO OPERATIVO IN 7 STEP</div>
+    <h1>Crea Video Virali con l'AI da Zero, <span class="grad">Senza Mostrare la Faccia</span></h1>
+    <p class="sub">Il workflow esatto in 7 slide, i tool che uso davvero e i prompt pronti da copiare per pubblicare su TikTok, Reels e Shorts.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://davifra4.gumroad.com/l/metodo-video-ai" target="_blank" rel="noopener">
+        Acquista la Guida — 7,99€
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="https://davifra4.gumroad.com/l/affiancamento-video-ai" target="_blank" rel="noopener">
+        Affiancamento 1-on-1 — 49,99€
+      </a>
+    </div>
+    <div class="platforms">
+      <span>TikTok</span><span>Instagram Reels</span><span>YouTube Shorts</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= COSA TROVI ================= -->
+<section class="features" id="contenuto">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Il contenuto</span>
+      <h2>Cosa trovi dentro il metodo</h2>
+      <p>Solo ciò che serve per passare dall'idea al video pubblicato.</p>
+    </div>
+    <div class="grid-4">
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Guida Operativa in 7 Slide (PDF)</h3>
+        <p>Tutto il processo spiegato passo dopo passo dall'idea al montaggio finale, senza teoria inutile.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>I Tool Giusti (anche Gratuiti)</h3>
+        <p>Quali piattaforme scegliere davvero senza perdere tempo o soldi in abbonamenti inutili.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+        <h3>Prompt Pronti da Copiare</h3>
+        <p>Comandi già testati da incollare subito per ottenere risultati coerenti e puliti.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+        <h3>Pronto in 10 Minuti</h3>
+        <p>Leggi il metodo rapidamente e lo applichi subito ai tuoi primi contenuti brevi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACCHETTI ================= -->
+<section id="pacchetti">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Prezzi</span>
+      <h2>Scegli il tuo pacchetto</h2>
+      <p>Parti in autonomia con la guida, oppure fatti seguire passo passo.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Piano 1 -->
+      <div class="plan reveal">
+        <div class="label">Guida Operativa</div>
+        <h3>Metodo Video AI in 7 Step</h3>
+        <div class="price"><strong>7,99€</strong><span class="note">Prezzo lancio</span></div>
+        <div class="price-sub">Pagamento unico</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Guida operativa in 7 slide (PDF)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lista tool selezionati + alternative gratuite</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prompt pronti all'uso da copiare e incollare</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Accesso e download immediato</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://davifra4.gumroad.com/l/metodo-video-ai" target="_blank" rel="noopener">Scarica la Guida (7,99€)</a>
+      </div>
+
+      <!-- Piano 2 -->
+      <div class="plan featured reveal">
+        <span class="tag">POSTI LIMITATI</span>
+        <div class="label">Affiancamento 1-on-1</div>
+        <h3>Affiancamento Personale + Metodo Video AI in 7 Step</h3>
+        <div class="price"><strong>49,99€</strong></div>
+        <div class="price-sub">Pagamento unico · 14 giorni di supporto</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tutto ciò che è incluso nella Guida in 7 Step</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Affiancamento privato 1-on-1 per 14 giorni su WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Revisione pratica fino a 3 tuoi video/bozze prima della pubblicazione</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Correzione diretta dei tuoi prompt e sblocco rapido</li>
+        </ul>
+        <a class="btn btn-primary" href="https://davifra4.gumroad.com/l/affiancamento-video-ai" target="_blank" rel="noopener">Prenota Affiancamento (49,99€)</a>
+      </div>
+    </div>
+
+    <div class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Pagamento sicuro tramite Gumroad · Accesso immediato
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Domande Frequenti</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Come ricevo il materiale dopo l'acquisto?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div><p>Subito dopo il pagamento su Gumroad accedi alla pagina di download immediato con il PDF e tutte le istruzioni.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Come funziona l'affiancamento 1-on-1 da 49,99€?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div><p>Appena completato l'acquisto trovi il link privato diretto per scrivermi su WhatsApp. Hai 14 giorni di supporto diretto e revisione fino a 3 video.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Devo avere esperienza o mostrare la faccia?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div><p>No, il metodo è pensato per partire da zero e creare video completi senza riprenderti.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Servono programmi costosi?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div><p>No, nella guida indico sia i tool principali sia le alternative gratuite per iniziare subito.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final">
+  <div class="container reveal">
+    <h2>Il tuo primo video AI può uscire oggi.</h2>
+    <p>Scegli come iniziare: in autonomia o con il mio affiancamento.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://davifra4.gumroad.com/l/metodo-video-ai" target="_blank" rel="noopener">Acquista la Guida — 7,99€</a>
+      <a class="btn btn-ghost" href="https://davifra4.gumroad.com/l/affiancamento-video-ai" target="_blank" rel="noopener">Affiancamento 1-on-1 — 49,99€</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container foot">
+    <span class="brand">Metodo Video AI in 7 Step</span>
+    <span>© <span id="year">2026</span> Metodo Video AI in 7 Step. Tutti i diritti riservati. · Pagamenti gestiti in sicurezza tramite Gumroad.</span>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (el) {
+        el.classList.remove('open');
+        el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
